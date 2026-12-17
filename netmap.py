@@ -347,7 +347,10 @@ SERVICE_PATTERNS: list[tuple[re.Pattern, str]] = [
 ]
 
 OS_BANNER_PATTERNS: list[tuple[re.Pattern, str]] = [
-    (re.compile(rb"ubuntu|debian|kali|centos|fedora|rhel|arch linux", re.IGNORECASE), "Linux"),
+    (
+        re.compile(rb"ubuntu|debian|kali|centos|fedora|rhel|arch linux", re.IGNORECASE),
+        "Linux",
+    ),
     (re.compile(rb"windows|microsoft|win32|iis", re.IGNORECASE), "Windows"),
     (re.compile(rb"cisco ios|cisco nx-os", re.IGNORECASE), "Cisco"),
     (re.compile(rb"freebsd|openbsd|netbsd", re.IGNORECASE), "BSD"),
@@ -639,16 +642,14 @@ def _script_ftp_anon(host: str, port: int, timeout: float) -> str | None:
             s.settimeout(timeout)
             s.connect((host, port))
             s.settimeout(2.0)
-            banner = b""
             try:
-                banner = s.recv(1024)
+                s.recv(1024)  # Banner abholen, Inhalt wird nicht gebraucht
             except TimeoutError:
                 pass
             s.sendall(b"USER anonymous\r\n")
             time.sleep(0.3)
-            resp1 = b""
             try:
-                resp1 = s.recv(1024)
+                s.recv(1024)  # Antwort abholen, Inhalt wird nicht gebraucht
             except TimeoutError:
                 pass
             s.sendall(b"PASS anonymous@netmap.local\r\n")
@@ -695,7 +696,6 @@ def _script_smb_os(host: str, timeout: float) -> str | None:
                         .decode("ascii", errors="replace")
                         .strip()
                     )
-                    flags = struct.unpack(">H", data[offset + 16 : offset + 18])[0]
                     if raw_name:
                         names.append(raw_name)
                     offset += 18
@@ -988,7 +988,6 @@ def _print_host_result(ip: str, results: list[PortResult], os_guess: str):
         banner_info = _banner_preview(r.banner)
         if r.script_output:
             banner_info = r.script_output if r.script_output else banner_info
-        line = f"{r.port:<8}{r.state:<12}{r.service:<18}{banner_info}"
         print(
             c(str(r.port), state_color) + f"       {c(r.state, state_color):<12}"
             f"{r.service:<18}{c(banner_info, DIM)}"
