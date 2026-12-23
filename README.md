@@ -1,5 +1,7 @@
 # netmap
 
+> ***The Network Cannot Hide Its Skeleton.***
+
 [![CI](https://github.com/G4MEOVER18/netmap/actions/workflows/python-lint.yml/badge.svg)](https://github.com/G4MEOVER18/netmap/actions/workflows/python-lint.yml)
 
 **Reines Python-Netzwerk-Reconnaissance-Tool für Security Researcher**
@@ -27,6 +29,8 @@ Entwickelt von **G4MEOVER18** für legale Penetrationstests und Netzwerk-Audits.
 ---
 
 ## Feature-Vergleich
+
+> *Every Node Casts a Shadow.*
 
 | Feature | netmap | nmap |
 |---|---|---|
@@ -322,3 +326,7 @@ Falls du dieses Tool nützlich findest:
 ## Preview
 
 ![CLI Preview](docs/screenshots/preview.png)
+
+---
+
+<p align="center"><em>Mapping the Invisible.</em></p>
